@@ -3,7 +3,6 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, lstatSync, readFileSync, readlinkSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
 
 const root = resolve(import.meta.dirname, '..')
 const unavailableOwner = ['deepseek', 'ai'].join('-')
@@ -77,7 +76,7 @@ function scanRepository(repoRoot: string): UnavailableRepositoryReference[] {
 }
 
 const invokedPath = process.argv[1]
-const isMain = invokedPath !== undefined && import.meta.url === pathToFileURL(resolve(invokedPath)).href
+const isMain = invokedPath !== undefined && import.meta.filename === resolve(invokedPath)
 if (isMain) {
   const references = scanRepository(root)
   if (references.length === 0) {
