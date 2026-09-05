@@ -11,7 +11,7 @@
  * @module @deepseek-ai/dsh-loader-smoke
  */
 
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, realpath, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { execa } from 'execa'
@@ -172,7 +172,11 @@ export interface LoaderSmokeResult {
  * @returns captured stdout and stderr after a zero exit.
  */
 export async function runLoaderSmoke(options: LoaderSmokeOptions): Promise<LoaderSmokeResult> {
-  const cwd = await mkdtemp(join(tmpdir(), options.tempDirPrefix))
+  // `process.cwd()` resolves symlinks, so match it when deriving the isolated
+  // home paths we expose to the spawned bin; otherwise assertions comparing
+  // `output.cwd` against `DSH_HOME` fail on hosts where `tmpdir()` lives under
+  // a symlinked prefix.
+  const cwd = await realpath(await mkdtemp(join(tmpdir(), options.tempDirPrefix)))
   const processTimeoutMs = options.processTimeoutMs ?? DEFAULT_PROCESS_TIMEOUT_MS
   try {
     await options.prepare?.(cwd)

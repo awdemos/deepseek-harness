@@ -42,4 +42,8 @@ describe('repository link policy', () => {
       `https://github.com/${unavailableRepository}`,
     )).toEqual([{ file: '.agents/notes/implemented/process/active-record.md', line: 1 }])
   })
+
+  it('does not run the CLI scanner when imported as a module', () => {
+    expect(() => import('./verify-public-repository-links.ts')).not.toThrow()
+  })
 })

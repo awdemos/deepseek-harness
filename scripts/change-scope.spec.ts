@@ -28,7 +28,7 @@ afterEach(() => {
 function git(cwd: string, args: string[], input?: string | Buffer): string {
   return execFileSync('git', ['-C', cwd, ...args], {
     encoding: 'utf8',
-    env: { ...process.env, LANG: 'C', LC_ALL: 'C' },
+    env: { ...process.env, LANG: 'C', LC_ALL: 'C', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'protocol.file.allow', GIT_CONFIG_VALUE_0: 'always' },
     input,
     stdio: ['pipe', 'pipe', 'pipe'],
   }).trim()
@@ -36,7 +36,7 @@ function git(cwd: string, args: string[], input?: string | Buffer): string {
 
 function gitBytes(cwd: string, args: string[], input?: Buffer): Buffer {
   return execFileSync('git', ['-C', cwd, ...args], {
-    env: { ...process.env, LANG: 'C', LC_ALL: 'C' },
+    env: { ...process.env, LANG: 'C', LC_ALL: 'C', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'protocol.file.allow', GIT_CONFIG_VALUE_0: 'always' },
     input,
     stdio: ['pipe', 'pipe', 'pipe'],
   })
